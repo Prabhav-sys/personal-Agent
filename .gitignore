@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+
+# Editorial AI platform
+backend/.venv/
+backend/data/
+backend/uploads/
+frontend/.next/
+frontend/node_modules/
+
+
+# Firebase credentials
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Frontend environment files
+.env.local
+.env.*.local
+
+private/
