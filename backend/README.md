@@ -99,6 +99,14 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 The API is documented at `http://localhost:8000/docs`.
 
+## Deployment
+
+See the repo-level **[`DEPLOYMENT.md`](../DEPLOYMENT.md)** for the full
+Render + Vercel walkthrough. The repo includes a **`render.yaml`** blueprint
+that provisions this backend (Python runtime, `uvicorn`) plus a PostgreSQL
+service. Add secret env vars (LLM, research, Resend keys, `DATABASE_URL`) in
+the Render dashboard after importing the blueprint.
+
 ## Validation
 
 ```bash

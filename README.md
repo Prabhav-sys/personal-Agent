@@ -12,8 +12,8 @@ analyzing resumes and running interview sessions.
 | `client/` | React + Vite (TypeScript-aware JSX) | Frontend UI (Resume, Job Matching, Interviews, Credits, Dashboard, Auth) |
 | `server/` | Node.js + Express | Main API: auth, credits, resume, job-match, interview, payments, dashboard |
 | `ai-service/` | Python + FastAPI | AI service: PDF extraction, embeddings, vector search (Qdrant), LLM analysis |
-| `backend/` | Python + FastAPI | Secondary backend (FastAPI app scaffold) |
-| `frontend/` | Next.js-style placeholder | Reserved frontend directory |
+| `backend/` | Python + FastAPI | **Editorial platform backend** — 5 AI agents, research, scheduler, REST/WS API (see below) |
+| `frontend/` | Next.js (App Router) | **Editorial dashboard** — runs, script editor, copilot chat/voice |
 | `documentation/` | Docs | Design/phase notes |
 | `postman/` | Postman | API collection (`api-post-c-pm-prabhavai.json`) |
 
@@ -89,7 +89,22 @@ cd server && npm test
 cd ai-service && uv run --python 3.12 --group dev python -m pytest
 ```
 
-## Deployment
+## Editorial platform (autonomous YouTube editorial team)
+
+The `backend/` + `frontend/` directories implement an autonomous YouTube
+editorial team: it discovers trending AI/cyber/tech news, selects the top 5
+topics, deep-researches them into source-backed dossiers, writes
+documentary-style scripts (Hindi/Hinglish/English), fact-checks and rewrites
+them, emails a daily briefing at 07:00 IST, and provides a dashboard for
+editing scripts and chatting with the agent.
+
+- **Backend** → see `backend/README.md` (FastAPI, five agents, APScheduler).
+- **Dashboard** → see `frontend/README.md` (Next.js).
+- **Deploy it** → see **[`DEPLOYMENT.md`](DEPLOYMENT.md)** for the full
+  Render (backend + PostgreSQL) + Vercel (dashboard) walkthrough. The repo
+  includes `render.yaml` and `frontend/vercel.json` to make it one-click.
+
+## Deployment (career platform: client/server/ai-service)
 
 See [`DEPLOYMENT_READINESS.md`](DEPLOYMENT_READINESS.md) for the full release
 status, the issues addressed, and the production checklist (Firebase domains,

@@ -1,0 +1,51 @@
+# Render blueprint for the PrabhavAI editorial platform.
+#
+# Deploy with: connect this repo on Render and import this blueprint
+# (or run `render deploy` from the repo root).
+#
+# IMPORTANT: this file intentionally contains NO secrets. Add the secret
+# environment variables (API keys) in the Render dashboard under
+# "Environment" for the `editorial-backend` service after importing.
+# See DEPLOYMENT.md for the full list and the Vercel setup.
+
+services:
+  # ---------------------------------------------------------------- backend
+  - type: web
+    name: editorial-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      # Non-secret defaults. Secrets (API keys) must be added in the dashboard.
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: CRON_SCHEDULE
+        value: "0 7 * * *"
+      - key: TIMEZONE
+        value: "Asia/Kolkata"
+      - key: TOPIC_LOOKBACK_HOURS
+        value: "48"
+      - key: TOP_N_TOPICS
+        value: "5"
+      - key: MAX_REWRITE_LOOPS
+        value: "2"
+
+  # ---------------------------------------------------------------- database
+  - type: postgres
+    name: editorial-db
+    plan: free
+    databaseName: editorial
+    # Render auto-provisions credentials. After deploy, copy the connection
+    # string from the DB service's "Connection" panel and set it on
+    # editorial-backend as:
+    #   DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST:5432/editorial
