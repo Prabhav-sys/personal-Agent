@@ -1,0 +1,17 @@
+"""Health and readiness endpoints."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+router = APIRouter(tags=["health"])
+
+
+@router.get("/health")
+async def health() -> dict:
+    return {"status": "ok", "service": "editorial-backend"}
+
+
+@router.get("/health/ready")
+async def readiness() -> dict:
+    return {"status": "ready"}
